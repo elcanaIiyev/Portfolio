@@ -49,14 +49,13 @@ export const portfolio: Portfolio = {
       skills: ["Python", "C", "C#", "C++", "SQL"],
     },
     {
-      category: "AI & Machine Learning",
+      category: "AI Development",
       skills: [
         "LLM APIs & Integration",
         "Prompt Engineering",
         "RAG",
         "Embeddings & Vector Search",
-        "NumPy & Pandas",
-        "Scikit-learn",
+        "Structured Outputs & Function Calling",
       ],
     },
     {
@@ -64,15 +63,8 @@ export const portfolio: Portfolio = {
       skills: ["Docker", "Wazuh", "Git/GitHub", "FastAPI", "Next.js", "Unity"],
     },
     {
-      category: "Systems & Additional Skills",
-      skills: [
-        "Linux Shell",
-        "Windows Server",
-        "Community Management",
-        "Public Speaking",
-        "Problem Solving",
-        "Time Management",
-      ],
+      category: "Systems",
+      skills: ["Linux Shell", "Windows Server"],
     },
     {
       category: "Spoken Languages",

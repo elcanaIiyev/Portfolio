@@ -10,7 +10,7 @@
 | --- | --- |
 | **Last Updated** | 2026-12-29 |
 | **Current Phase** | Deployed to Production on Vercel (`https://elcanaliyev.vercel.app`) |
-| **Last Completed Task** | Added Unity (`Tools & Technologies`) and a dedicated `AI & Machine Learning` skill group (`LLM APIs & Integration`, `Prompt Engineering`, `RAG`, `Embeddings & Vector Search`, `NumPy & Pandas`, `Scikit-learn`) in `src/data/portfolio.ts`; verified `tsc`, `lint`, `build` and redeployed to production |
+| **Last Completed Task** | Refined skills in `src/data/portfolio.ts`: renamed `AI & Machine Learning` to `AI Development` (removed ML libraries `NumPy & Pandas`, `Scikit-learn`; kept practical AI dev skills) and trimmed `Systems & Additional Skills` to `Systems` (`Linux Shell`, `Windows Server` only, no soft skills); verified `tsc` & `lint` and pushed to redeploy |
 | **Next Task** | Optional enhancements when ready: add Resend env vars in Vercel to switch contact form from simulated send to live email, swap rate limiter to Upstash Redis if traffic grows, add repo/live links for Dargah & AI-Sentinel |
 | **Remaining to Fill Later** | 1. `profile.role` & `profile.avatar` (optional — omitted for now) · 2. `experience` (hidden cleanly via `experience: []`, component kept intact) · 3. Remaining `live`/`repo` links for Dargah & AI-Sentinel · 4. Resend env vars (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) in Vercel to enable live email delivery |
 | **Blockers / Open Questions** | None — live in production |
@@ -101,6 +101,17 @@ Build a fast, accessible, SEO-friendly personal portfolio using the **Next.js 16
 ## 📜 Task History
 
 > Newest entries first. Format: **Date — Task** · Files Changed · Key Decisions · Status (`Working` / `Needs Testing` / `Broken`).
+
+### 2026-12-29 — Refine AI Development & Systems skill groups and redeploy
+- **Files Changed:**
+  - `src/data/portfolio.ts` (renamed `AI & Machine Learning` → `AI Development`, removed `NumPy & Pandas` and `Scikit-learn`, added `Structured Outputs & Function Calling`; renamed `Systems & Additional Skills` → `Systems` and removed soft skills leaving `Linux Shell` and `Windows Server`)
+  - `PROJECT_LOG.md`
+- **Key Decisions:**
+  - Kept the AI card focused purely on practical starting AI developer skills (no ML libraries) and kept the Systems card technical-only per user feedback.
+- **Verification:**
+  - `npx tsc --noEmit` — exit 0
+  - `npm run lint` — exit 0 (no warnings)
+- **Status:** `Working`
 
 ### 2026-12-29 — Add Unity & entry-level AI developer skills and redeploy
 - **Files Changed:**
