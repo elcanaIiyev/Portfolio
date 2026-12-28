@@ -21,7 +21,7 @@
 | Images | `next/image` | Required for all raster images. |
 | Email | **Resend** (`resend` SDK) | Contact form delivery (Phase 4). |
 | Rate limiting | In-memory sliding window behind a `RateLimiter` interface | Swap to a shared store (e.g. Upstash Redis) if deployed to multi-instance/serverless — see §6. |
-| Hosting | `[PLACEHOLDER]` (Vercel assumed) | Phase 5. |
+| Hosting | **Vercel** (`elcanaliyev-portfolio` · `prj_XAufKFt7jnzCkmz7V1mqyY1Knpao`) | Git-linked to `elcanaIiyev/Portfolio` (`main`), Web Analytics enabled. Live at `https://elcanaliyev.vercel.app`. |
 
 ### Out of Scope (v1)
 - Database, project view counter, admin/CMS, auth, blog, testimonials, newsletter. The typed data layer keeps the door open to add a CMS/DB later without UI rewrites.

@@ -49,8 +49,19 @@ export const portfolio: Portfolio = {
       skills: ["Python", "C", "C#", "C++", "SQL"],
     },
     {
+      category: "AI & Machine Learning",
+      skills: [
+        "LLM APIs & Integration",
+        "Prompt Engineering",
+        "RAG",
+        "Embeddings & Vector Search",
+        "NumPy & Pandas",
+        "Scikit-learn",
+      ],
+    },
+    {
       category: "Tools & Technologies",
-      skills: ["Docker", "Wazuh", "Git/GitHub", "FastAPI", "Next.js"],
+      skills: ["Docker", "Wazuh", "Git/GitHub", "FastAPI", "Next.js", "Unity"],
     },
     {
       category: "Systems & Additional Skills",

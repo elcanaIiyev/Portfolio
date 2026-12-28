@@ -8,13 +8,13 @@
 
 | Field | Value |
 | --- | --- |
-| **Last Updated** | 2026-12-28 |
-| **Current Phase** | Phase 2, Phase 3 & Phase 4 complete → Phase 5 (Content population & QA in progress) |
-| **Last Completed Task** | Prepared portfolio for deployment: enabled Resend-free simulated contact send in both dev and production (server-logged, clean `200` client response without exposing dry-run mode), added Vercel URL auto-detection in `src/lib/site.ts`, added security headers + `poweredByHeader: false` in `next.config.ts`, removed unused `public/images/profile.png`; verified `tsc`, `lint`, `build`, and production smoke test |
-| **Next Task** | Commit & push to `origin` (`https://github.com/elcanaIiyev/Portfolio.git`), import repo in Vercel to deploy, and later add Resend env vars (plus Upstash Redis rate limiter if desired) to turn on live email delivery |
-| **Remaining to Fill Later** | 1. `profile.role` & `profile.avatar` (optional — omitted for now) · 2. `experience` (hidden cleanly via `experience: []`, component kept intact) · 3. Remaining `live`/`repo` links for Dargah & AI-Sentinel · 4. Resend env vars (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) when ready to switch from simulated send to live email · 5. Custom domain / `NEXT_PUBLIC_SITE_URL` (auto-detected from Vercel URL in the meantime) |
-| **Blockers / Open Questions** | None for initial Vercel deployment (repo has not been committed/pushed yet) |
-| **Overall Status** | `Working` (deployment-ready; `tsc`, `lint`, `build`, and production smoke test all passed) |
+| **Last Updated** | 2026-12-29 |
+| **Current Phase** | Deployed to Production on Vercel (`https://elcanaliyev.vercel.app`) |
+| **Last Completed Task** | Added Unity (`Tools & Technologies`) and a dedicated `AI & Machine Learning` skill group (`LLM APIs & Integration`, `Prompt Engineering`, `RAG`, `Embeddings & Vector Search`, `NumPy & Pandas`, `Scikit-learn`) in `src/data/portfolio.ts`; verified `tsc`, `lint`, `build` and redeployed to production |
+| **Next Task** | Optional enhancements when ready: add Resend env vars in Vercel to switch contact form from simulated send to live email, swap rate limiter to Upstash Redis if traffic grows, add repo/live links for Dargah & AI-Sentinel |
+| **Remaining to Fill Later** | 1. `profile.role` & `profile.avatar` (optional — omitted for now) · 2. `experience` (hidden cleanly via `experience: []`, component kept intact) · 3. Remaining `live`/`repo` links for Dargah & AI-Sentinel · 4. Resend env vars (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`) in Vercel to enable live email delivery |
+| **Blockers / Open Questions** | None — live in production |
+| **Overall Status** | `Working` (live at `https://elcanaliyev.vercel.app`, 0 runtime errors) |
 
 ---
 
@@ -93,7 +93,7 @@ Build a fast, accessible, SEO-friendly personal portfolio using the **Next.js 16
 - [x] Remove or flag all remaining `[PLACEHOLDER]` content (`src/data/portfolio.ts` now has zero `[PLACEHOLDER]` entries)
 - [x] Final metadata / OG image review (root + per-project `opengraph-image.tsx`, Person JSON-LD, `@vercel/analytics`)
 - [ ] Swap in-memory rate limiter for a shared store if host is serverless/multi-instance
-- [ ] Deployment config + environment variables on host `[PLACEHOLDER]`
+- [x] Deployment config + environment variables on host (Vercel project `portfolio`, Git-linked to `elcanaIiyev/Portfolio`, Web Analytics enabled)
 - [x] Verify: `tsc` · `lint` · `build` (production)
 
 ---
@@ -101,6 +101,40 @@ Build a fast, accessible, SEO-friendly personal portfolio using the **Next.js 16
 ## 📜 Task History
 
 > Newest entries first. Format: **Date — Task** · Files Changed · Key Decisions · Status (`Working` / `Needs Testing` / `Broken`).
+
+### 2026-12-29 — Add Unity & entry-level AI developer skills and redeploy
+- **Files Changed:**
+  - `src/data/portfolio.ts` (added `Unity` to `Tools & Technologies`; added `AI & Machine Learning` skill group with `LLM APIs & Integration`, `Prompt Engineering`, `RAG`, `Embeddings & Vector Search`, `NumPy & Pandas`, `Scikit-learn`)
+  - `PROJECT_LOG.md`
+- **Key Decisions:**
+  - Grouped foundational AI developer skills into a dedicated `AI & Machine Learning` card so they are immediately scannable alongside Languages, Tools (including `Unity`), Systems, and Spoken Languages.
+- **Verification:**
+  - `npx tsc --noEmit` — exit 0
+  - `npm run lint` — exit 0 (no warnings)
+  - `npm run build` — exit 0 (all 15 routes/assets generated cleanly)
+- **Status:** `Working`
+
+### 2026-12-28 — Rename Vercel project & switch domain to elcanaliyev.vercel.app
+- **Files Changed:**
+  - Vercel project `prj_XAufKFt7jnzCkmz7V1mqyY1Knpao`: renamed to `elcanaliyev-portfolio`, added & verified `elcanaliyev.vercel.app`, set Production env `NEXT_PUBLIC_SITE_URL=https://elcanaliyev.vercel.app`, redeployed production
+  - `PROJECT_LOG.md`, `ARCHITECTURE.md`
+- **Key Decisions:**
+  - `elcanaliyev.vercel.app` was available and verified cleanly; setting `NEXT_PUBLIC_SITE_URL` + redeploying ensures `robots.txt`, `sitemap.xml`, canonical tags, OG URLs, and JSON-LD all reference `https://elcanaliyev.vercel.app`.
+- **Verification:** Deployment `dpl_UHwBKKDy2hv44r1YQt6kS4yKL3A9` reached `READY` in 42s; verified live `https://elcanaliyev.vercel.app`, `robots.txt`, and `sitemap.xml` all resolve `https://elcanaliyev.vercel.app`.
+- **Status:** `Working`
+
+### 2026-12-28 — Production deployment to Vercel
+- **Files Changed:**
+  - Committed & pushed 70 files to `https://github.com/elcanaIiyev/Portfolio.git` (`main`, commit `d28c6d3`)
+  - `PROJECT_LOG.md`, `ARCHITECTURE.md` (updated with live Vercel project & URL)
+- **Key Decisions:**
+  - Created Git-linked Vercel project `portfolio` (`prj_XAufKFt7jnzCkmz7V1mqyY1Knpao`) on team `elcanaiiyevs-projects` (`team_soUdOGys2tH5qS5UAx2NRCPw`) so future pushes to `main` auto-deploy to production and branch pushes create previews.
+  - Enabled Vercel Web Analytics for `<Analytics />`.
+- **Verification:**
+  - Deployment `dpl_F2PLo4RqFSdDFtsAa25YSnFme9wc` reached `READY` in 45s.
+  - Live HTTP checks on `https://portfolio-two-gilt-54.vercel.app`: `/`, `/projects/confix`, `/projects/dargah`, `/projects/ai-sentinel`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/resume.pdf` all returned `200`; `robots.txt` and `sitemap.xml` auto-resolved the live Vercel production URL; `POST /api/contact` returned `200` with clean confirmation JSON.
+  - Vercel runtime errors scan (`since: 1h`): 0 errors found.
+- **Status:** `Working`
 
 ### 2026-12-28 — Deployment readiness & Resend-free contact dry-run
 - **Files Changed:**
